@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Totem Animal Detector</title>
+<style>
+body {
+    background: #111;
+    color: #eee;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+.card {
+    background: #1c1c1c;
+    border-radius: 16px;
+    padding: 30px;
+    width: 450px;
+    text-align: center;
+}
+input, select, button {
+    margin-top: 10px;
+    padding: 10px;
+    width: 100%;
+    border-radius: 8px;
+    border: none;
+    background: #222;
+    color: #eee;
+    font-size: 16px;
+}
+button {
+    background: #f04f4f;
+    cursor: pointer;
+    font-weight: bold;
+}
+button:hover {
+    background: #d43737;
+}
+.fade-in {
+    animation: fadeIn 0.4s ease forwards;
+}
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity:1;}
+}
+.comment {
+    margin-top: 10px;
+    font-style: italic;
+    color: #f0a;
+}
+</style>
+</head>
+<body>
+
+<div class="card fade-in" id="app">
+    <h1>Totem Animal Detector 🐾</h1>
+    <p>What is your name?</p>
+    <input id="name" type="text">
+    <button onclick="next()">Next</button>
+</div>
+
+<script>
+let step = 0;
+let bill = 0;
+
+function animate(content) {
+    const app = document.getElementById("app");
+    app.classList.remove("fade-in");
+    void app.offsetWidth;
+    app.innerHTML = content;
+    app.classList.add("fade-in");
+}
+
+function next() {
+    const app = document.getElementById("app");
+
+    if (step === 0) {
+        const name = document.getElementById("name").value.trim();
+        let comment = "";
+        if (name === "Anastasia") {
+            bill += 1;
+            comment = "Nice to meet you Anastasia! I suppose you will enjoy this quiz! 😊";
+        } else if (name === "Anastasia Shalashenko") {
+            bill += 2;
+            comment = "Nice to meet you Anastasia Shalashenko! You are the craziest person I've ever met and I think you have to call Elon Musk to discuss when you can launch a rocket and go to the moon! 🚀";
+        } else {
+            comment = `Hello ${name}! Let's start the quiz.`;
+        }
+
+        animate(`
+            <p class="comment">${comment}</p>
+            <p>What is your age?</p>
+            <input id="age" type="number">
+            <button onclick="next()">Next</button>
+        `);
+
+    } else if (step === 1) {
+        const age = parseInt(document.getElementById("age").value);
+        let comment = "";
+        if (age < 18) {
+            bill += 1;
+            comment = "You are little naughty girl......😏";
+        } else {
+            bill += 2;
+            comment = "Great to hear that you are an adult, because this quiz is not for kids 😉";
+        }
+
+        animate(`
+            <p class="comment">${comment}</p>
+            <p>What is your height (cm)?</p>
+            <input id="height" type="number">
+            <button onclick="next()">Next</button>
+        `);
+
+    } else if (step === 2) {
+        const height = parseInt(document.getElementById("height").value);
+        let comment = "";
+        if (height < 160) {
+            bill += 1;
+            comment = "You have to grow up, little gnome 😅";
+        } else {
+            bill += 2;
+            comment = "Congratulations! You are tall enough to discover an enigma inside you ✨";
+        }
+
+        animate(`
+            <p class="comment">${comment}</p>
+            <p>What kind of music do you like?</p>
+            <select id="music">
+                <option value="1">Бутырка - Кольщик</option>
+                <option value="2">Macan - Jet</option>
+                <option value="3">ANNA ASTI — Царица</option>
+                <option value="4">Подлая еврейская музыка - Израиль</option>
+                <option value="5">Michael Jackson - Thriller</option>
+            </select>
+            <button onclick="next()">Next</button>
+        `);
+
+    } else if (step === 3) {
+        const music = document.getElementById("music").value;
+        let comment = "";
+        if (music == 1) { bill += 2; comment = "Great taste! 🎵"; }
+        else if (music == 2) { bill += 1; comment = "You probably wear Stone Island......We will talk later....."; }
+        else if (music == 3) { bill += 0; comment = "It seems that you are 30 or more. I feel like you might like young, short boys."; }
+        else if (music == 4) { bill += 3; comment = "Excellent choice! I suppose that you are enormously intelligent! 🧠"; }
+        else if (music == 5) { bill += 1; comment = "What are you doing here?? You are a normal person."; }
+
+        animate(`
+            <p class="comment">${comment}</p>
+            <p>What chocolate do you like the most?</p>
+            <select id="choco">
+                <option value="1">Milka Strawberry</option>
+                <option value="2">Mozart Pistachio</option>
+                <option value="3">Dubai Chocolate</option>
+                <option value="4">Roshen</option>
+            </select>
+            <button onclick="next()">Finish</button>
+        `);
+
+    } else if (step === 4) {
+        const choco = document.getElementById("choco").value;
+        let comment = "";
+        if (choco == 1) { bill += 1; comment = "You might be 5 years old. Too boring..."; }
+        else if (choco == 2) { bill += 1; comment = "I know you don't listen to Mozart, but Macan and... please leave this quiz."; }
+        else if (choco == 3) { bill += 2; comment = "Okay. You might be blond and tall and want to go to Dubai to marry an Alibaba and ride a camel at sunset 🐪"; }
+        else if (choco == 4) { bill += 3; comment = "OMG. Fantastic! I think you might call Poroshenko and say that you want him to be your president 😎"; }
+
+        animate(`
+            <p class="comment">${comment}</p>
+            <button onclick="showResult()">See your Totem Animal</button>
+        `);
+    }
+
+    step++;
+}
+
+function showResult() {
+    let result = "";
+    if (bill === 3) result = "🐐 Коза хаотичная";
+    else if (bill === 5) result = "🦥 Долгопят философский";
+    else if (bill === 7) result = "🦦 Капибара выгоревшая";
+    else if (bill === 8) result = "🦡 Драматический барсук";
+    else if (bill === 9) result = "🦭 Мстительный тюлень с синдромом самозванца";
+    else if (bill === 10) result = "🐦 Воробей с планами, но без мотивации";
+    else if (bill === 11) result = "🪼 Медуза без мыслей и ответственности";
+    else if (bill === 12) result = "🦔 Ёж-когнитивный апокалиптик";
+    else result = "Totem unknown 😅";
+
+    animate(`
+        <h1>Your Totem Animal 🐾</h1>
+        <p style="font-size:22px;">${result}</p>
+        <p>Thanks for playing! ❤️<br>Looking forward to meeting you again!</p>
+    `);
+}
+</script>
+
+</body>
+</html>
